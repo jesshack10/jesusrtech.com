@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>B · Editorial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1104px;margin:0 auto;padding:0 24px}
+.sec{padding:104px 0;border-top:1px solid var(--line)}
+.eyebrow{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:14px 0 0;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.03em;max-width:24ch}
+.lede{margin:16px 0 0;font-size:18px;line-height:1.6;color:var(--sec);max-width:60ch}
+.h3{margin:0;font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.body{margin:10px 0 0;font-size:18px;line-height:1.6;color:var(--sec)}
+.small{font-size:15px;line-height:1.5;color:var(--sec)}
+.lb{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.big{font-family:'JetBrains Mono',monospace;font-size:48px;line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--accent)}
+.card{border:1px solid var(--border);border-radius:3px;background:var(--surface);padding:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.blk{display:flex;flex-wrap:wrap;gap:24px 56px;padding:104px 0;border-top:1px solid var(--line)}
+.side{flex:0 0 240px}
+.main{flex:999 1 560px;min-width:0}
+.stitle{margin:12px 0 0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+.li{padding:24px 0;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:3px;font-weight:500;font-size:16px}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --border: {{t.border}}; --line: {{t.line}}; --fg: {{t.fg}}; --sec: {{t.sec}}; --muted: {{t.muted}}; --accent: {{t.accent}}; --ink: {{t.ink}}; --surface: {{t.surface}}; --grid: {{t.grid}}; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; min-height: 100%; width: 100%">
+
+<header class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; flex-wrap: wrap">
+<a href="#top" class="mono" style="font-size: 16px; font-weight: 500"><span style="color: var(--accent)">/</span> jesusrtech</a>
+<nav style="display: flex; align-items: center; gap: 28px; font-size: 15px; color: var(--sec); flex-wrap: wrap">
+<a href="#b-serv">Servicio</a><a href="#b-casos">Casos</a><a href="#b-guias">Guías</a><a href="https://apps.jesusrtech.com">Apps ↗</a><a href="#b-cv">CV</a>
+<span class="mono" style="font-size: 13px"><b style="color: var(--fg)">ES</b> / EN</span>
+<button onClick="{{toggle}}" aria-label="Cambiar tema" style="width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 3px; background: transparent; color: var(--fg); cursor: pointer">{{t.icon}}</button>
+</nav>
+</header>
+
+<section id="top" style="position: relative; overflow: hidden; border-top: 1px solid var(--line)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 70% 90% at 30% 0%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 70% 90% at 30% 0%, #000 30%, transparent 100%)"></div>
+<div class="wrap" style="position: relative; padding-top: 128px; padding-bottom: 128px">
+<p class="eyebrow">Consultoría en IA y desarrollo de software</p>
+<h1 style="margin: 20px 0 0; font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -.04em; max-width: 14ch; text-wrap: balance">Tecnología que tu equipo <span style="color: var(--accent)">sí</span> usa.</h1>
+<div style="margin-top: 40px; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-end">
+<div style="flex: 1 1 420px; max-width: 56ch">
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: var(--sec)">Para dueños de PyMEs y equipos dentro de empresas. Entiendo tu problema y construyo la solución: con IA cuando conviene, con software a la medida cuando no. Y me quedo hasta que tu equipo la usa sin depender de mí.</p>
+<div style="margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#b-agenda" class="btn" style="background: var(--accent); color: var(--ink)">Agendar llamada de 30 min →</a>
+<a href="#b-serv" class="btn" style="border: 1px solid var(--border)">Cómo funciona</a>
+</div>
+</div>
+<aside style="flex: 0 1 340px; min-width: 280px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface)">
+<div style="display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line)"><span class="lb">Disponibilidad</span><span class="lb" style="color: var(--accent)">[trimestre]</span></div>
+<div style="padding: 20px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="height: 44px; border-radius: 3px; background: var(--accent); opacity: .9"></div>
+<div style="height: 44px; border-radius: 3px; border: 1px dashed var(--border)"></div>
+<div style="height: 44px; border-radius: 3px; border: 1px dashed var(--border)"></div>
+</div>
+<p class="mono" style="margin: 14px 0 0; font-size: 15px; color: var(--sec)"><b style="color: var(--fg)">[N] de 3</b> lugares libres</p>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">01</p><h2 class="stitle">El problema</h2></div>
+<div class="main">
+<p class="h2" style="margin: 0">¿Te suena alguna?</p>
+<div style="margin-top: 32px; border-top: 1px solid var(--line)">
+<p class="li h3" style="margin: 0">— Tu equipo copia datos de un Excel a otro todo el día.</p>
+<p class="li h3" style="margin: 0">— Pagaste una herramienta y nadie la usa.</p>
+<p class="li h3" style="margin: 0">— Te dicen que necesitas IA y no sabes si es cierto.</p>
+<p class="li h3" style="margin: 0">— Tu sistema actual ya no aguanta cómo creció el negocio.</p>
+</div>
+<p class="lede" style="margin-top: 28px">Si dijiste que sí a alguna, no es falta de tecnología: es falta de la tecnología <b style="color: var(--fg)">correcta</b>. Eso es lo que resolvemos juntos.</p>
+</div>
+</div></section>
+<section id="b-serv" class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">02</p><h2 class="stitle">El servicio</h2></div>
+<div class="main">
+<p class="h2" style="margin: 0">No te vendo IA si no la necesitas.</p>
+<p class="lede">Primero el problema, luego la herramienta. A veces es IA, a veces es software a la medida y a veces es solo ordenar el proceso. Trabajo con pocos clientes a la vez para estar presente.</p>
+<div style="margin-top: 32px">
+<div class="li" style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--line);"><span class="big">01</span><div><p class="lb" style="margin: 0; color: var(--accent)">Diagnóstico</p><p class="h3" style="margin-top: 8px">Qué necesitas de verdad</p><p class="body">Reviso cómo trabaja tu negocio y decido contigo: IA, software a la medida o ambos.</p></div></div>
+<div class="li" style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 32px;"><span class="big">02</span><div><p class="lb" style="margin: 0; color: var(--accent)">Plan</p><p class="h3" style="margin-top: 8px">Una hoja de ruta clara</p><p class="body">Solución, costos, tiempos y privacidad, paso a paso y sin jerga.</p></div></div>
+<div class="li" style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 32px;"><span class="big">03</span><div><p class="lb" style="margin: 0; color: var(--accent)">Construcción y mentoría</p><p class="h3" style="margin-top: 8px">Funcionando y en manos de tu equipo</p><p class="body">Lo construyo o integro, y acompaño a tu equipo hasta que lo use sin mí.</p></div></div>
+</div>
+<p class="mono" style="margin: 28px 0 0; font-size: 15px; color: var(--sec)">Duración: [por definir] · Inversión: [por definir]</p>
+</div>
+</div></section>
+<section class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">03</p><h2 class="stitle">Quién soy</h2></div>
+<div class="main">
+<div style="display: flex; gap: 40px; flex-wrap: wrap; align-items: center">
+<div style="flex: 0 0 200px; aspect-ratio: 4 / 5; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); display: flex; align-items: center; justify-content: center"><span class="lb">[tu foto]</span></div>
+<div style="flex: 1 1 340px">
+<p class="h2" style="margin: 0">Soy Jesús. Llevo 10 años construyendo software.</p>
+<p class="lede">De microcontroladores en John Deere a apps con IA. He liderado equipos de más de 10 ingenieros. Hoy uso esa experiencia para que negocios como el tuyo elijan bien y no paguen por tecnología que no necesitan.</p>
+</div>
+</div>
+<div style="margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px">
+<div><p class="big" style="margin: 0">10</p><p class="small" style="margin: 10px 0 0">años construyendo software</p></div>
+<div><p class="big" style="margin: 0">10+</p><p class="small" style="margin: 10px 0 0">ingenieros liderados</p></div>
+<div><p class="h3" style="padding-top: 12px">Google GenAI Leader</p><p class="small" style="margin: 10px 0 0">certificación en IA generativa</p></div>
+</div>
+</div>
+</div></section>
+<section id="b-casos" class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">04</p><h2 class="stitle">Casos</h2><p class="small" style="margin: 12px 0 0">Problema, solución y lo que cambió.</p></div>
+<div class="main grid2" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+<div class="card">
+<p class="lb" style="margin: 0; color: var(--accent)">Caso 1 · [tipo de negocio]</p>
+<p class="lb" style="margin: 24px 0 0">Problema</p><p class="body" style="margin-top: 6px; color: var(--fg)">[qué les dolía]</p>
+<p class="lb" style="margin: 20px 0 0">Qué hice</p><p class="body" style="margin-top: 6px; color: var(--fg)">[IA, software o proceso]</p>
+<p class="lb" style="margin: 20px 0 0">Qué cambió</p><p class="h3" style="margin-top: 6px; color: var(--accent)">[resultado real]</p>
+</div>
+<div class="card">
+<p class="lb" style="margin: 0; color: var(--accent)">Caso 2 · [tipo de negocio]</p>
+<p class="lb" style="margin: 24px 0 0">Problema</p><p class="body" style="margin-top: 6px; color: var(--fg)">[qué les dolía]</p>
+<p class="lb" style="margin: 20px 0 0">Qué hice</p><p class="body" style="margin-top: 6px; color: var(--fg)">[IA, software o proceso]</p>
+<p class="lb" style="margin: 20px 0 0">Qué cambió</p><p class="h3" style="margin-top: 6px; color: var(--accent)">[resultado real]</p>
+</div>
+</div>
+</div></section>
+<section id="b-proy" class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">05</p><h2 class="stitle">Proyectos</h2><a href="#" class="mono" style="display: inline-block; margin-top: 16px; font-size: 15px; color: var(--accent)">Ver todos →</a></div>
+<div class="main" style="border-top: 1px solid var(--line)">
+<a href="#" class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 24px; align-items: baseline"><span class="h3">Mi 70-20-10</span><span class="body" style="margin: 0">Coaching de liderazgo con evaluación asistida por IA.</span><span>→</span></a>
+<a href="#" class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 24px; align-items: baseline"><span class="h3">apps.jesusrtech</span><span class="body" style="margin: 0">Juegos en tiempo real para grupos con un QR.</span><span>→</span></a>
+<a href="#" class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 24px; align-items: baseline"><span class="h3">carterapp</span><span class="body" style="margin: 0">Finanzas personales offline, MXN y USD.</span><span>→</span></a>
+</div>
+</div></section>
+<section id="b-guias" class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">06</p><h2 class="stitle">Guías</h2><p class="small" style="margin: 12px 0 0">Cómo hacerlo, paso a paso. Cada guía trae su video.</p><a href="#" class="mono" style="display: inline-block; margin-top: 16px; font-size: 15px; color: var(--accent)">Ver todas →</a></div>
+<div class="main">
+<div style="border-top: 1px solid var(--line)">
+<a href="#" class="li" style="display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 24px; align-items: center"><div style="width: 96px; aspect-ratio: 9 / 14; border-radius: 3px; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px">▶</div><div><p class="lb" style="margin: 0">IA · Decisión</p><p class="h3" style="margin-top: 8px">Cómo saber si tu negocio necesita IA o un sistema a la medida</p><p class="small" style="margin: 8px 0 0">Guía + reel · [x] min</p></div><span>→</span></a>
+<a href="#" class="li" style="display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 24px; align-items: center"><div style="width: 96px; aspect-ratio: 9 / 14; border-radius: 3px; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px">▶</div><div><p class="lb" style="margin: 0">IA · Privacidad</p><p class="h3" style="margin-top: 8px">Cómo usar ChatGPT con datos de clientes sin riesgos</p><p class="small" style="margin: 8px 0 0">Guía + reel · [x] min</p></div><span>→</span></a>
+<a href="#" class="li" style="display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 24px; align-items: center"><div style="width: 96px; aspect-ratio: 9 / 14; border-radius: 3px; background: var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px">▶</div><div><p class="lb" style="margin: 0">Software · Automatización</p><p class="h3" style="margin-top: 8px">Cómo dejar de copiar datos entre Excels</p><p class="small" style="margin: 8px 0 0">Guía + reel · [x] min</p></div><span>→</span></a>
+</div>
+<p class="small" style="margin: 16px 0 0; color: var(--muted)">Títulos de ejemplo: se reemplazan por tus guías reales.</p>
+</div>
+</div></section>
+<section id="b-cv" class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">07</p><h2 class="stitle">Experiencia</h2><a href="#" class="mono" style="display: inline-block; margin-top: 16px; font-size: 15px; color: var(--accent)">CV completo ↓ PDF</a></div>
+<div class="main" style="border-top: 1px solid var(--line)">
+<div class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline"><span class="h3">Svitla</span><span class="body" style="margin: 0">Senior Software Engineer</span></div>
+<div class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline"><span class="h3">3Pillar</span><span class="body" style="margin: 0">Tech Lead</span></div>
+<div class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline"><span class="h3">GlobalLogic</span><span class="body" style="margin: 0">Streaming en Amazon Fire TV</span></div>
+<div class="li" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: baseline"><span class="h3">John Deere</span><span class="body" style="margin: 0">Embedded Engineer → Software Supervisor</span></div>
+</div>
+</div></section>
+<section class="wrap"><div class="blk">
+<div class="side"><p class="eyebrow">08</p><h2 class="stitle">Preguntas</h2></div>
+<div class="main" style="border-top: 1px solid var(--line)">
+<div class="li"><p class="h3">¿Cuánto cuesta?</p><p class="body" style="max-width: 60ch">Depende del tamaño del problema. Inversión desde [por definir]. En la llamada te doy un rango claro, sin compromiso.</p></div>
+<div class="li"><p class="h3">¿Y si no necesito IA?</p><p class="body" style="max-width: 60ch">Te lo digo en el diagnóstico. Puede que la solución sea software a la medida, ajustar un proceso o usar mejor lo que ya tienes.</p></div>
+<div class="li"><p class="h3">¿Qué pasa con los datos de mi negocio?</p><p class="body" style="max-width: 60ch">Antes de tocar nada definimos qué datos se usan, dónde viven y quién los ve. Nada se sube a una herramienta sin tu visto bueno.</p></div>
+<div class="li"><p class="h3">¿Trabajas a distancia?</p><p class="body" style="max-width: 60ch">Sí. Mi base es Monterrey y trabajo remoto con clientes de todo México y fuera. Presencial: [por definir].</p></div>
+<div class="li"><p class="h3">¿Por qué solo 3 clientes a la vez?</p><p class="body" style="max-width: 60ch">Porque yo hago el trabajo, no un equipo detrás. Así estoy presente en cada proyecto.</p></div>
+</div>
+</div></section>
+
+<section id="b-agenda" style="border-top: 1px solid var(--line)"><div class="wrap" style="padding-top: 128px; padding-bottom: 128px">
+<p class="eyebrow">Siguiente paso</p>
+<h2 style="margin: 20px 0 0; font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -.04em; max-width: 14ch">¿Hablamos de tu negocio?</h2>
+<p class="lede" style="margin-top: 20px">30 minutos. Me cuentas el problema y sales con una idea clara de qué hacer, me contrates o no.</p>
+<div style="margin-top: 32px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
+<a href="#" class="btn" style="background: var(--accent); color: var(--ink)">Agendar llamada →</a>
+<a href="#" style="font-size: 16px; color: var(--sec); border-bottom: 1px solid var(--border)">o escríbeme por correo</a>
+</div>
+</div></section>
+
+<footer style="border-top: 1px solid var(--line)"><div class="wrap" style="display: flex; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap"><span class="mono" style="font-size: 15px"><span style="color: var(--accent)">/</span> jesusrtech</span><span class="mono" style="font-size: 13px; color: var(--muted)">Monterrey, MX · LinkedIn ↗ · GitHub ↗ · Instagram ↗ · TikTok ↗</span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":6800}}'>
+class Component extends DCLogic {
+renderVals() {
+const dark = this.state && this.state.dark !== undefined ? this.state.dark : (this.props.theme ?? 'dark') === 'dark';
+const t = dark
+? { bg: '#0b0d10', border: '#2b313a', line: '#21262d', fg: '#e6e9ed', sec: '#98a2b0', muted: '#7d8794', accent: '#34c48b', ink: '#0b0d10', surface: '#121519', grid: 'rgba(230,233,237,0.07)', icon: '☀' }
+: { bg: '#fbfbfc', border: '#d5dae1', line: '#e3e7ec', fg: '#14171a', sec: '#565f6b', muted: '#6b7480', accent: '#047857', ink: '#ffffff', surface: '#f4f5f7', grid: 'rgba(20,23,26,0.08)', icon: '☾' };
+return { t, toggle: () => this.setState({ dark: !dark }) };
+}
+}
+</script>
+</body>
+</html>

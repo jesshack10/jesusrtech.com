@@ -29,12 +29,12 @@
 
 /* ── Light theme — drafting paper ──────────────────────────── */
 :root {
-  --accent:     #047857;  /* emerald-700 — 5.3:1 on base, safe for text */
-  --accent-hi:  #065f46;  /* hover / pressed */
+  --accent:     #b45309;  /* amber-700 — 5.6:1 on base, safe for text */
+  --accent-hi:  #92400e;  /* hover / pressed */
   --accent-ink: #ffffff;  /* text on an accent fill */
 
-  --ok:   #047857;  /* same green as the accent: one green, never two */
-  --warn: #b45309;  /* amber now means caution only */
+  --ok:   #15803d;
+  --warn: #b45309;
   --info: #1d4ed8;
 
   --bg-base:     #fbfbfc;
@@ -50,11 +50,11 @@
 
 /* ── Dark theme — backlit console ──────────────────────────── */
 .dark {
-  --accent:     #34c48b;  /* emerald — 8.7:1 on base */
-  --accent-hi:  #5ad6a4;
+  --accent:     #f59e0b;  /* amber-500 — 9:1 on base */
+  --accent-hi:  #fbbf24;
   --accent-ink: #0b0d10;
 
-  --ok:   #34c48b;
+  --ok:   #4ade80;
   --warn: #f59e0b;
   --info: #7ea9ff;
 
@@ -388,7 +388,7 @@ mark {
 
   :root,
   .dark {
-    --accent:     #047857;
+    --accent:     #b45309;
     --bg-base:    #ffffff;
     --bg-surface: #ffffff;
     --bg-elevated:#f1f3f5;

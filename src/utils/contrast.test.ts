@@ -32,7 +32,7 @@ describe.each([':root', '.dark'])('%s tokens', (sel) => {
   });
 });
 
-test('accent is emerald, not amber', () => {
-  expect(token(':root', '--accent').toLowerCase()).toBe('#047857');
-  expect(token('.dark', '--accent').toLowerCase()).toBe('#34c48b');
+test('accent is amber', () => {
+  expect(token(':root', '--accent').toLowerCase()).toBe('#b45309');
+  expect(token('.dark', '--accent').toLowerCase()).toBe('#f59e0b');
 });

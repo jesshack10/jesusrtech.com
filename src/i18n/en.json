@@ -94,5 +94,12 @@
   "project.apps-jesusrtech.desc": "Real-time group games, joined with a QR code.",
   "project.carterapp.title": "carterapp",
   "project.carterapp.desc": "Offline personal finance, MXN and USD side by side.",
-  "guide.withReel": "Guide + reel"
+  "guide.withReel": "Guide + reel",
+  "cta.contact": "Get in touch",
+  "footer.work": "Work",
+  "footer.content": "Content",
+  "footer.projects": "Projects",
+  "footer.contact": "Contact",
+  "footer.rss": "RSS",
+  "footer.built": "Built with Astro"
 }

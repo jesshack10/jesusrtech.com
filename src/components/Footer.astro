@@ -3,36 +3,45 @@ import { getCollection } from 'astro:content';
 import SocialLinks from './contact/SocialLinks.astro';
 import site from '../data/site.json';
 
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const home = lang === 'en' ? '/en/' : '/';
 const year = new Date().getFullYear();
 
-/* /decisions exists only once a decision note is published, so the link
-   appears on its own rather than pointing at an empty page. */
+/* /decisions and /videos exist only once they have content, so their links
+   appear on their own rather than pointing at an empty page. */
 const hasDecisions = (await getCollection('decisions')).some((d) => d.data.publish);
 const hasVideos = (await getCollection('videos')).length > 0;
 
 const columns = [
   {
-    label: 'Work',
+    label: t(lang, 'footer.work'),
     links: [
-      { href: '/projects', text: 'Projects' },
-      { href: '/#services', text: 'Services' },
-      { href: '/cv', text: 'CV' },
+      { href: `${home}#${t(lang, 'id.service')}`, text: t(lang, 'nav.service') },
+      { href: '/projects', text: t(lang, 'footer.projects') },
+      { href: '/cv', text: t(lang, 'nav.cv') },
     ],
   },
   {
-    label: 'Content',
+    label: t(lang, 'footer.content'),
     links: [
-      ...(hasVideos ? [{ href: '/videos', text: 'Videos' }] : []),
-      { href: '/blog', text: 'Writing' },
-      { href: '/rss.xml', text: 'RSS' },
+      { href: lang === 'en' ? '/en/guides/' : '/guias/', text: t(lang, 'nav.guides') },
+      ...(hasVideos ? [{ href: '/videos', text: t(lang, 'footer.videos') }] : []),
+      { href: '/blog', text: t(lang, 'footer.blog') },
+      { href: '/rss.xml', text: t(lang, 'footer.rss') },
     ],
   },
   {
-    label: 'More',
+    label: t(lang, 'footer.more'),
     links: [
-      { href: '/uses', text: 'Uses' },
-      ...(hasDecisions ? [{ href: '/decisions', text: 'Decisions' }] : []),
-      { href: '/contact', text: 'Contact' },
+      { href: '/uses', text: t(lang, 'footer.uses') },
+      ...(hasDecisions ? [{ href: '/decisions', text: t(lang, 'footer.decisions') }] : []),
+      { href: '/contact', text: t(lang, 'footer.contact') },
     ],
   },
 ];
@@ -42,12 +51,12 @@ const columns = [
   <div class="mx-auto max-w-6xl px-6 py-14">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
       <div>
-        <a href="/" class="flex items-baseline gap-1.5 font-mono text-sm text-foreground">
+        <a href={home} class="flex items-baseline gap-1.5 font-mono text-sm text-foreground">
           <span class="text-accent">/</span>
           <span class="font-medium">{site.brand}</span>
         </a>
         <p class="mt-3 max-w-xs text-[13px] leading-relaxed text-secondary">
-          {site.role}{site.location ? ` · ${site.location}` : ''}
+          {t(lang, 'hero.eyebrow')}{site.location ? ` · ${site.location}` : ''}
         </p>
         <SocialLinks variant="row" class="mt-4 -ml-2" />
       </div>
@@ -70,7 +79,7 @@ const columns = [
 
     <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
       <p class="bp-label">© {year} {site.name}</p>
-      <p class="bp-label">Built with Astro · Deployed on push</p>
+      <p class="bp-label">{t(lang, 'footer.built')}</p>
     </div>
   </div>
 </footer>

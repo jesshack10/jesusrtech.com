@@ -12,13 +12,14 @@ interface Props {
   altPath?: string;
 }
 
-const { title, description, ogImage, lang = 'es', altPath } = Astro.props;
+/* Pages that pass no lang are the older English pages (CV, blog, projects…). */
+const { title, description, ogImage, lang = 'en', altPath } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} ogImage={ogImage} lang={lang} altPath={altPath}>
-  <Navbar />
+  <Navbar lang={lang} altPath={altPath} />
   <main id="main" class="min-h-screen">
     <slot />
   </main>
-  <Footer />
+  <Footer lang={lang} />
 </BaseLayout>

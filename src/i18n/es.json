@@ -95,5 +95,12 @@
   "project.apps-jesusrtech.desc": "Juegos en tiempo real para grupos con un QR.",
   "project.carterapp.title": "carterapp",
   "project.carterapp.desc": "Finanzas personales offline, MXN y USD.",
-  "guide.withReel": "Guía + reel"
+  "guide.withReel": "Guía + reel",
+  "cta.contact": "Escríbeme",
+  "footer.work": "Trabajo",
+  "footer.content": "Contenido",
+  "footer.projects": "Proyectos",
+  "footer.contact": "Contacto",
+  "footer.rss": "RSS",
+  "footer.built": "Hecho con Astro"
 }

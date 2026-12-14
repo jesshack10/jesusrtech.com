@@ -2,52 +2,75 @@
 import { getCollection } from 'astro:content';
 import NavLink from './NavLink.astro';
 import ThemeToggle from '../ui/ThemeToggle.astro';
-import Button from '../ui/Button.astro';
 import site from '../../data/site.json';
-import { primaryCta } from '../../utils/cta';
+import { primaryCta, hasBooking } from '../../utils/cta';
+import { altLangPath, t, type Lang } from '../../i18n';
+import { guideSlug, guideUrl, visibleGuides } from '../../utils/guides';
 
-/* Like /decisions in the footer: the Videos link appears once there is a video. */
-const hasVideos = (await getCollection('videos')).length > 0;
+interface Props {
+  lang: Lang;
+  /** Same page in the other language, when the page knows it (guides do). */
+  altPath?: string;
+}
+
+const { lang, altPath } = Astro.props;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const home = lang === 'en' ? '/en/' : '/';
+const dev = import.meta.env.DEV;
+
+const hasCases = (await getCollection('cases', ({ data }) => data.publish && data.lang === lang)).length > 0;
+
+/* Every bilingual page that exists, so the language switch never lands on a 404. */
+const guides = await getCollection('guias');
+const existing = new Set<string>(['/', '/en/', '/guias/', '/en/guides/']);
+for (const l of ['es', 'en'] as Lang[]) {
+  for (const g of visibleGuides(guides, l, dev)) existing.add(guideUrl(l, guideSlug(g.id)));
+}
+const switchHref = altPath ?? altLangPath(Astro.url.pathname, other, existing);
 
 const navLinks = [
-  { href: '/projects', label: 'Work' },
-  { href: 'https://apps.jesusrtech.com', label: 'Apps' },
-  ...(hasVideos ? [{ href: '/videos', label: 'Videos' }] : []),
-  { href: '/blog',     label: 'Writing' },
-  { href: '/cv',       label: 'CV' },
-  { href: '/uses',     label: 'Uses' },
+  { href: `${home}#${t(lang, 'id.service')}`, label: t(lang, 'nav.service') },
+  ...(hasCases ? [{ href: `${home}#${t(lang, 'id.cases')}`, label: t(lang, 'nav.cases') }] : []),
+  { href: lang === 'en' ? '/en/guides/' : '/guias/', label: t(lang, 'nav.guides') },
+  { href: 'https://apps.jesusrtech.com', label: t(lang, 'nav.apps') },
+  { href: '/cv', label: t(lang, 'nav.cv') },
 ];
 
 const cta = primaryCta();
+const ctaLabel = hasBooking() ? t(lang, 'cta.bookShort') : t(lang, 'cta.contact');
+const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-base/85 backdrop-blur-md">
-  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6" aria-label="Main">
-    <a
-      href="/"
-      class="group flex items-baseline gap-1.5 font-mono text-sm tracking-tight text-foreground"
-    >
+  <nav class="mx-auto flex h-16 max-w-[1104px] items-center justify-between gap-4 px-6" aria-label={t(lang, 'nav.main')}>
+    <a href={home} class="group flex items-baseline gap-1.5 font-mono text-[15px] tracking-tight text-foreground">
       <span class="text-accent transition-opacity group-hover:opacity-70">/</span>
       <span class="font-medium">{site.brand}</span>
     </a>
 
-    <ul class="hidden items-center md:flex">
+    <ul class="hidden items-center lg:flex">
       {navLinks.map((link) => (
         <li><NavLink href={link.href}>{link.label}</NavLink></li>
       ))}
     </ul>
 
     <div class="flex items-center gap-2">
+      <p class="t-label flex items-center gap-1 text-muted">
+        <span class="text-foreground" aria-current="true">{lang.toUpperCase()}</span>
+        <span aria-hidden="true">/</span>
+        <a href={switchHref} hreflang={other} lang={other} class="inline-flex min-h-[44px] items-center px-1 hover:text-accent" aria-label={t(lang, 'nav.switchLang')}>{other.toUpperCase()}</a>
+      </p>
+
       <ThemeToggle />
 
-      <Button href={cta.href} external={cta.external} variant="primary" size="sm" class="hidden sm:inline-flex">
-        {cta.label}
-      </Button>
+      <a href={cta.href} {...ext} class="hidden min-h-[40px] items-center rounded-[3px] bg-accent px-4 text-[15px] font-medium text-accent-ink transition-colors hover:bg-accent-hi sm:inline-flex">
+        {ctaLabel}
+      </a>
 
       <button
         id="mobile-menu-btn"
-        class="rounded-[3px] p-2 text-secondary transition-colors hover:bg-elevated hover:text-foreground md:hidden"
-        aria-label="Toggle menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[3px] text-secondary transition-colors hover:bg-elevated hover:text-foreground lg:hidden"
+        aria-label={t(lang, 'nav.menu')}
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
@@ -61,16 +84,16 @@ const cta = primaryCta();
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-line bg-base md:hidden">
-    <ul class="mx-auto max-w-6xl px-6 py-3">
+  <div id="mobile-menu" class="hidden border-t border-line bg-base lg:hidden">
+    <ul class="mx-auto max-w-[1104px] px-6 py-3">
       {navLinks.map((link) => (
         <li><NavLink href={link.href} mobile>{link.label}</NavLink></li>
       ))}
     </ul>
-    <div class="mx-auto max-w-6xl border-t border-line px-6 py-4 sm:hidden">
-      <Button href={cta.href} external={cta.external} variant="primary" class="w-full">
-        {cta.label}
-      </Button>
+    <div class="mx-auto max-w-[1104px] border-t border-line px-6 py-4 sm:hidden">
+      <a href={cta.href} {...ext} class="flex min-h-[48px] w-full items-center justify-center rounded-[3px] bg-accent font-medium text-accent-ink">
+        {t(lang, 'cta.book')}
+      </a>
     </div>
   </div>
 </header>
@@ -90,6 +113,11 @@ const cta = primaryCta();
 
   btn?.addEventListener('click', () => {
     setOpen(menu?.classList.contains('hidden') ?? false);
+  });
+
+  // A tap on an in-page link (e.g. #servicio) closes the menu.
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) setOpen(false);
   });
 
   // Escape closes the menu and returns focus to the control that opened it.

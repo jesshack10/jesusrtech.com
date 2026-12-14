@@ -43,6 +43,15 @@ const CALLOUTS = {
   example: 'Example',
   quote: 'Quote',
   todo: 'Todo',
+  // Guide blocks (see rehype-guide.mjs and the guide template).
+  resumen: 'Resumen',
+  summary: 'Summary',
+  antes: 'Antes',
+  before: 'Before',
+  despues: 'Después',
+  after: 'After',
+  check: '¿Lo hiciste bien?',
+  checklist: 'Did you get it right?',
 };
 
 /**

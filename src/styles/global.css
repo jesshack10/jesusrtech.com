@@ -291,6 +291,77 @@ mark {
 .callout-todo     { --callout-color: var(--text-muted); }
 
 /* ── Prose ─────────────────────────────────────────────────── */
+/* ── Guide blocks (rehype-guide.mjs) ──────────────────────── */
+.callout-resumen,
+.callout-summary   { --callout-color: var(--accent); }
+.callout-check,
+.callout-checklist { --callout-color: var(--accent); }
+.callout-antes,
+.callout-before    { --callout-color: var(--text-muted); }
+.callout-despues,
+.callout-after     { --callout-color: var(--accent); }
+
+.prose .guide-step {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 22px;
+  line-height: 1.3;
+}
+.prose .guide-step .t-big { flex: 0 0 auto; }
+
+.prose .prompt-card {
+  position: relative;
+  margin: 1.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg-surface);
+}
+.prose .prompt-card figcaption {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+.prose .prompt-card pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  white-space: pre-wrap;
+}
+.prose .prompt-copy {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+.prose .prompt-copy:hover,
+.prose .prompt-copy:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+.prose .before-after {
+  display: grid;
+  gap: 16px;
+  margin: 1.75rem 0;
+}
+.prose .before-after > .callout { margin: 0; }
+@media (min-width: 768px) {
+  .prose .before-after { grid-template-columns: 1fr 1fr; }
+}
+
+.prose .callout-check ul,
+.prose .callout-checklist ul { list-style: none; padding-left: 0; }
+
 .prose {
   --tw-prose-body:            var(--text-secondary);
   --tw-prose-headings:        var(--text-primary);

@@ -19,7 +19,8 @@ twice.
 
 | Route | Description |
 |---|---|
-| `/` | Hero, services, featured case studies, videos, contact CTA |
+| `/` | Homepage in Spanish: hero, services, e-qual case study, how I work, lab, FAQ, contact CTA |
+| `/en/` | The same homepage in English |
 | `/projects` | Case-study grid + individual project pages |
 | `/videos` | Talks, walkthroughs, and streams |
 | `/blog` | Post list + individual post pages |
@@ -166,10 +167,20 @@ Two fields behave conditionally, so the site never ships a dead control:
 
 A social entry whose `url` still says `TODO` is filtered out of every list.
 
-### Services — `src/data/services.json`
+### Homepage copy — `src/i18n/*.json`, `services.json`, `faq.json`
 
-The consulting offers on the home page. Keep 3–4. `deliverables` should be concrete
-things a client receives, not activities.
+The homepage is bilingual: Spanish at `/`, English at `/en/`. Its text lives in
+`src/i18n/es.json` and `src/i18n/en.json` (a missing English key falls back to
+Spanish). The service steps, duration and price are in `src/data/services.json`;
+the questions in `src/data/faq.json`. Empty values, `TODO` and `[placeholders]`
+are hidden, and `pnpm check:dist` fails if one reaches the built site.
+
+### Guides — `src/content/guias/`
+
+Step-by-step tutorials from the reels, one note per language (`slug.md` and
+`slug.en.md`, same `translationKey`). The `jesusrtech-guia` skill drafts them
+with `publish: false`; the build refuses a published guide that still has
+`[verificar]` or `[por definir]`. Template: `src/content/guias/_plantillas/guia.md`.
 
 ### Videos — `src/data/videos.json`
 
@@ -302,12 +313,14 @@ src/
 │   └── events/      ← milestones (private by default)
 ├── data/
 │   ├── site.json    ← identity, socials, booking, availability, skills
-│   ├── services.json← consulting offers
+│   ├── services.json ← the one service, ES + EN
+│   ├── faq.json     ← homepage questions, ES + EN
 │   ├── videos.json  ← video list (schema-validated)
 │   └── uses.json    ← tools/gear data
 ├── pages/           ← routes
 ├── layouts/         ← BaseLayout, PageLayout, ProseLayout
-├── components/      ← nav, ui, home, blog, projects, videos, cv, contact
+├── i18n/            ← es.json + en.json: homepage and UI strings
+├── components/      ← nav, ui, landing, guides, blog, projects, videos, cv, contact
 ├── plugins/
 │   └── remark-obsidian.mjs  ← wikilinks, embeds, highlights, callouts
 ├── styles/

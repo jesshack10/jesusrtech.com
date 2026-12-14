@@ -4,14 +4,14 @@
     { "q": "¿Cuánto cuesta?", "a": "Depende del tamaño del problema. En la llamada te doy un rango claro, sin compromiso." },
     { "q": "¿Y si no necesito IA?", "a": "Te lo digo en el diagnóstico. Puede que la solución sea software a la medida, ajustar un proceso o usar mejor lo que ya tienes." },
     { "q": "¿Qué pasa con los datos de mi negocio?", "a": "Antes de tocar nada definimos qué datos se usan, dónde viven y quién los ve. Nada se sube a una herramienta sin tu visto bueno." },
-    { "q": "¿Trabajas a distancia?", "a": "Sí. Mi base es Monterrey y trabajo remoto con clientes de todo México y fuera." },
+    { "q": "¿Trabajas a distancia?", "a": "Sí. En Monterrey puedo ir en persona, y trabajo remoto con clientes de todo México, Latinoamérica y Estados Unidos." },
     { "q": "¿Por qué solo 3 clientes a la vez?", "a": "Porque yo hago el trabajo, no un equipo detrás. Así estoy presente en cada proyecto." }
   ],
   "en": [
     { "q": "How much does it cost?", "a": "It depends on the size of the problem. On the call I give you a clear range, no strings attached." },
     { "q": "What if I don't need AI?", "a": "I'll tell you during the diagnosis. The answer may be custom software, a process tweak, or making better use of what you already have." },
     { "q": "What happens to my business data?", "a": "Before touching anything we agree on which data is used, where it lives and who sees it. Nothing goes into a tool without your sign-off." },
-    { "q": "Do you work remotely?", "a": "Yes. I'm based in Monterrey, Mexico, and work remotely with clients across Mexico and abroad." },
+    { "q": "Do you work remotely?", "a": "Yes. In Monterrey, Mexico, I can work on-site, and I work remotely with clients across Mexico, Latin America and the US." },
     { "q": "Why only 3 clients at a time?", "a": "Because I do the work myself, there's no team behind me. That way I'm present in every project." }
   ]
 }

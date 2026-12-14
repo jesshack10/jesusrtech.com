@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
+import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 import remarkObsidian from './remark-obsidian.mjs';
@@ -9,6 +10,7 @@ import rehypeGuide from './rehype-guide.mjs';
 async function render(md: string): Promise<string> {
   const file = await unified()
     .use(remarkParse)
+    .use(remarkGfm)
     .use(remarkObsidian)
     .use(remarkRehype)
     .use(rehypeGuide)
@@ -61,5 +63,16 @@ describe('rehypeGuide', () => {
     expect(html).toMatch(/class="callout-title">Resumen</);
     expect(html).not.toMatch(/class="callout-title">Cuerpo/);
     expect(html).toContain('Cuerpo del resumen');
+  });
+
+  test('names checklist boxes after their item text', async () => {
+    const html = await render('> [!check]\n> - [ ] Quitaste datos personales');
+    expect(html).toMatch(/<input[^>]*aria-label="Quitaste datos personales"/);
+  });
+
+  test('renders callouts as notes, not complementary landmarks', async () => {
+    const html = await render('> [!tip]\n> x');
+    expect(html).not.toContain('<aside');
+    expect(html).toMatch(/<div class="callout callout-tip" role="note">/);
   });
 });

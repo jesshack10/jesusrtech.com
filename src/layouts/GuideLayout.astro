@@ -20,7 +20,7 @@ const index = lang === 'en' ? '/en/guides/' : '/guias/';
 
 <PageLayout title={`${title} — jesusrtech`} description={description} lang={lang} altPath={altPath}>
   <article class="mx-auto max-w-3xl px-6 py-16">
-    <a href={index} class="t-small inline-flex min-h-[44px] items-center text-secondary hover:text-accent">{t(lang, 'guide.back')}</a>
+    <a href={index} class="t-small inline-flex min-h-[44px] items-center text-secondary underline decoration-border underline-offset-4 hover:text-accent">{t(lang, 'guide.back')}</a>
 
     <header class="mt-6">
       {tags[0] && <p class="t-label text-accent">{tags[0]}</p>}

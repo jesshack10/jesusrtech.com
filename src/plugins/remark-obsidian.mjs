@@ -236,8 +236,10 @@ function transformCallout(node) {
 
   node.data = {
     ...node.data,
-    hName: 'aside',
-    hProperties: { className: ['callout', `callout-${type}`] },
+    // A note inside the text, not a page landmark: <aside> here would put
+    // a complementary landmark inside <article>, which screen readers list oddly.
+    hName: 'div',
+    hProperties: { className: ['callout', `callout-${type}`], role: 'note' },
   };
 
   // Drop the marker line; if it carried body text on the same line, keep it.

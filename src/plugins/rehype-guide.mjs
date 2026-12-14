@@ -55,6 +55,13 @@ function isPromptPre(node) {
   return Boolean(code && (code.properties?.className ?? []).includes('language-prompt'));
 }
 
+/** GFM task-list boxes have no label; name each one after its item text. */
+function nameCheckbox(li) {
+  const box = li.children?.find((c) => c.type === 'element' && c.tagName === 'input');
+  if (!box || box.properties?.type !== 'checkbox') return;
+  box.properties.ariaLabel = textOf(li).trim();
+}
+
 function walk(parent) {
   const kids = parent.children;
   if (!kids) return;
@@ -62,6 +69,8 @@ function walk(parent) {
   for (let i = 0; i < kids.length; i++) {
     const node = kids[i];
     if (node.type !== 'element') continue;
+
+    if (node.tagName === 'li') nameCheckbox(node);
 
     if (node.tagName === 'h2') {
       stepHeading(node);

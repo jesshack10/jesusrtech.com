@@ -22,8 +22,8 @@ Precise, quiet, confident. Not flashy, not playful, not "AI startup gradient".
 ## Logo
 
 - **Wordmark:** `/ jesusrtech` — JetBrains Mono, medium weight, lowercase, tight tracking.
-  The `/` is amber; the name is the primary text color.
-- **Icon:** rounded square (radius 25%) in brand green `#4a7c59` with a white-ish
+  The `/` is emerald; the name is the primary text color.
+- **Icon:** rounded square (radius 25%) in emerald `#047857` with a white-ish
   `#f5f5f3` bold "J" (Inter 700), centered.
 - Don't stretch, outline, add gradients or shadows to either.
 
@@ -35,15 +35,15 @@ Precise, quiet, confident. Not flashy, not playful, not "AI startup gradient".
 
 | Role | Dark | Light |
 |---|---|---|
-| Primary accent (amber) | `#f59e0b` | `#b45309` |
-| Accent hover | `#fbbf24` | `#92400e` |
+| Primary accent (emerald) | `#34c48b` | `#047857` |
+| Accent hover | `#5ad6a4` | `#065f46` |
 | Text on accent fill | `#0b0d10` | `#ffffff` |
-| Secondary accent (green) | `#6aa57d` (text/lines) / `#4a7c59` (fills) | `#4a7c59` |
 
-- Amber is the main brand color: CTAs, links, active states, key numbers, the `/`.
-- Green `#4a7c59` is the secondary brand color: logo icon, secondary highlights,
-  chart series #2, social accents. Use it less than amber. Never as the primary CTA.
-- Keep brand green visually distinct from the "success" green below.
+- Emerald is the one brand color: CTAs, links, active states, key numbers, the `/`.
+  Chosen in Dec 2026 over amber: it reads as growth and "it works", and it is the
+  green the brand already used as its secondary.
+- One green only. Success states use the same emerald; amber is kept for warnings.
+- Never purple, never gradients or glow.
 
 ### Neutrals
 
@@ -56,30 +56,41 @@ Precise, quiet, confident. Not flashy, not playful, not "AI startup gradient".
 | Line (hairlines, grid) | `#21262d` | `#e3e7ec` |
 | Text primary | `#e6e9ed` | `#14171a` |
 | Text secondary | `#98a2b0` | `#565f6b` |
-| Text muted | `#646d7a` | `#8b95a1` |
+| Text muted | `#7d8794` | `#6b7480` |
 
 ### Status
 
 | Role | Dark | Light |
 |---|---|---|
-| Success / ok | `#4ade80` | `#15803d` |
+| Success / ok | emerald accent | emerald accent |
 | Info | `#7ea9ff` | `#1d4ed8` |
 | Danger | `#e5484d` | `#e5484d` |
-| Warning | amber accent | amber accent |
+| Warning | `#f59e0b` | `#b45309` |
 
 ### Print / PDF
 
 White background, light-theme colors, text secondary darkened to `#3f4650`,
-muted to `#6b7480`, amber `#b45309`.
+muted to `#6b7480`, emerald `#047857`.
 
 ## Typography
 
 - **Sans (everything):** Inter — 300/400/500/600/700.
 - **Mono (annotation voice):** JetBrains Mono — 400/500. Used for labels, tags, metadata,
   numbers/metrics, the wordmark, code.
-- Headings: semibold (600), tight tracking, `text-balance`. Hero H1 ~60px, leading 1.05.
-  Section H2 24–30px.
-- Body: 16–18px, relaxed leading, secondary text color, `text-pretty`, max ~65ch.
+- **Closed type scale** (classes in `global.css`). Use only these sizes:
+
+  | Class | Size | Use |
+  |---|---|---|
+  | `.t-display` | 72px (44px on phones) | Hero and closing headline |
+  | `.t-h2` | 40px (30px on phones) | Section headline |
+  | `.t-side` | 28px | Section name in the 240px side column |
+  | `.t-h3` | 22px | Card, row and step titles |
+  | `.t-body` | 18px | Body text |
+  | `.t-small` | 15px | Secondary text |
+  | `.t-label` | 13px mono, uppercase | Labels, eyebrows, metadata |
+  | `.t-big` | 48px mono, accent | Step numbers and metrics |
+- Headings: semibold (600), tight tracking, `text-balance`. Body: secondary text color,
+  `text-pretty`, max ~60ch.
 - **Label style** (`.bp-label`): JetBrains Mono, 11px, UPPERCASE, letter-spacing 0.14em,
   muted color. This is the signature detail — use it for eyebrows, metadata, table keys.
 
@@ -91,33 +102,33 @@ muted to `#6b7480`, amber `#b45309`.
   on primary buttons. No soft drop shadows, no glassmorphism (light backdrop blur on a
   panel is OK).
 - Containers: max width ~1152px (`max-w-6xl`), 24px side padding. Generous vertical space.
-- Cards: border + surface at ~40% opacity, hover → border goes amber at 40%, surface solid,
+- Cards: border + surface at ~40% opacity, hover → border goes emerald at 40%, surface solid,
   corner ticks appear.
 
 ## Signature elements
 
 1. **Engineering grid** — 64px grid of `line`-colored 1px lines, faded out with a radial
    mask from the top. Behind hero areas only, never over content.
-2. **Section headers** — `01 ── WORK ─────────` : amber mono number, short rule, mono
+2. **Section headers** — `01 ── WORK ─────────` : emerald mono number, short rule, mono
    label, then a hairline to the edge, then the H2 and a one-line lede.
-3. **Corner ticks** — 7px amber L-marks on top-left and bottom-right of cards/panels,
+3. **Corner ticks** — 7px emerald L-marks on top-left and bottom-right of cards/panels,
    shown on hover/focus. Like registration marks.
 4. **Spec panel / title block** — key/value table (mono keys, small text values) with a
-   header strip ("SPECIFICATION" … "v2026.1" in amber).
+   header strip ("SPECIFICATION" … "v2026.1" in emerald).
 5. **Mono chips** — 11px mono tags with 1px border, 2px radius.
-6. **Metrics** — big mono numbers in amber with a mono label above.
+6. **Metrics** — big mono numbers in emerald with a mono label above.
 7. **Arrows** — `→` on primary CTAs (nudges right on hover), `↗` for external links.
 
 ## Components
 
-- **Primary button:** amber fill, accent-ink text, 3px radius, medium weight, hover to
+- **Primary button:** emerald fill, accent-ink text, 3px radius, medium weight, hover to
   accent-hover, press moves 1px down.
-- **Secondary button:** transparent, 1px border, hover → amber border + amber text.
+- **Secondary button:** transparent, 1px border, hover → emerald border + emerald text.
 - **Ghost button:** secondary text, hover → primary text.
 - **Tags:** variants accent / ok / info / neutral = 35% border, 8% fill of that color.
 - **Callouts:** 1px border, 2px colored left border, 6% tinted fill, mono uppercase title.
-- **Highlight (`mark`):** amber at 22% behind text.
-- Focus ring: 2px amber outline, 2px offset. Selection: amber bg, accent-ink text.
+- **Highlight (`mark`):** emerald at 22% behind text.
+- Focus ring: 2px emerald outline, 2px offset. Selection: emerald bg, accent-ink text.
 
 ## Motion
 
@@ -136,13 +147,13 @@ muted to `#6b7480`, amber `#b45309`.
 ## Applying it elsewhere
 
 - **Slides/docs:** dark background for decks, light/print palette for documents and CVs.
-  Mono labels for slide eyebrows and section numbers; one amber highlight per slide.
-- **Social / thumbnails:** dark base, faint grid, big Inter semibold headline, amber key
-  word, green as the second accent, `/ jesusrtech` wordmark in a corner.
-- **Charts:** series 1 amber, series 2 green, then neutrals; gridlines in `line` color.
+  Mono labels for slide eyebrows and section numbers; one emerald highlight per slide.
+- **Social / thumbnails:** dark base, faint grid, big Inter semibold headline, emerald key
+  word, `/ jesusrtech` wordmark in a corner.
+- **Charts:** series 1 emerald, series 2 neutral slate, then other neutrals; gridlines in `line` color.
 
 ## Do / Don't
 
-- Do: lots of negative space, hairlines, mono metadata, amber used sparingly.
+- Do: lots of negative space, hairlines, mono metadata, emerald used sparingly.
 - Don't: gradients, glow, purple/blue "AI" palettes, rounded bubbly cards, stock 3D
   illustrations, heavy shadows, more than two accent colors on screen.

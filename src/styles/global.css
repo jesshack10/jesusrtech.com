@@ -11,6 +11,7 @@
   --color-accent-ink:  var(--accent-ink);
   --color-ok:          var(--ok);
   --color-info:        var(--info);
+  --color-warn:        var(--warn);
 
   --color-base:        var(--bg-base);
   --color-surface:     var(--bg-surface);
@@ -28,11 +29,12 @@
 
 /* ── Light theme — drafting paper ──────────────────────────── */
 :root {
-  --accent:     #b45309;  /* amber-700 — 5.6:1 on base, safe for text */
-  --accent-hi:  #92400e;  /* hover / pressed */
+  --accent:     #047857;  /* emerald-700 — 5.3:1 on base, safe for text */
+  --accent-hi:  #065f46;  /* hover / pressed */
   --accent-ink: #ffffff;  /* text on an accent fill */
 
-  --ok:   #15803d;
+  --ok:   #047857;  /* same green as the accent: one green, never two */
+  --warn: #b45309;  /* amber now means caution only */
   --info: #1d4ed8;
 
   --bg-base:     #fbfbfc;
@@ -43,16 +45,17 @@
 
   --text-primary:   #14171a;
   --text-secondary: #565f6b;
-  --text-muted:     #8b95a1;
+  --text-muted:     #6b7480;  /* 4.6:1 on base */
 }
 
 /* ── Dark theme — backlit console ──────────────────────────── */
 .dark {
-  --accent:     #f59e0b;  /* amber-500 — 9:1 on base */
-  --accent-hi:  #fbbf24;
+  --accent:     #34c48b;  /* emerald — 8.7:1 on base */
+  --accent-hi:  #5ad6a4;
   --accent-ink: #0b0d10;
 
-  --ok:   #4ade80;
+  --ok:   #34c48b;
+  --warn: #f59e0b;
   --info: #7ea9ff;
 
   --bg-base:     #0b0d10;
@@ -63,7 +66,7 @@
 
   --text-primary:   #e6e9ed;
   --text-secondary: #98a2b0;
-  --text-muted:     #646d7a;
+  --text-muted:     #7d8794;  /* 5.2:1 on base */
 }
 
 /* ── Base ──────────────────────────────────────────────────── */
@@ -126,6 +129,39 @@ body {
 }
 
 /* Corner ticks — like registration marks on a technical drawing. */
+/* ── Type scale ─────────────────────────────────────────────
+   Seven sizes, closed list. Anything on the landing or a guide uses one
+   of these; a new size is a design decision, not a one-off. */
+.t-display { font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -.04em; }
+.t-h2      { font-size: 40px; line-height: 1.1;  font-weight: 600; letter-spacing: -.03em; }
+.t-side    { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
+.t-h3      { font-size: 22px; line-height: 1.3;  font-weight: 600; letter-spacing: -.015em; }
+.t-body    { font-size: 18px; line-height: 1.6; }
+.t-small   { font-size: 15px; line-height: 1.5; }
+.t-label   { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.t-big     { font-family: var(--font-mono); font-size: 48px; line-height: 1; font-weight: 500; letter-spacing: -.04em; color: var(--accent); }
+
+@media (max-width: 767px) {
+  .t-display { font-size: 44px; }
+  .t-h2      { font-size: 30px; }
+}
+
+/* ── Section block: 240px side column + content ───────────── */
+.section-block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 56px;
+  padding: 104px 0;
+  border-top: 1px solid var(--line);
+}
+.section-side { flex: 0 0 240px; }
+.section-main { flex: 999 1 560px; min-width: 0; }
+
+@media (max-width: 767px) {
+  .section-block { padding: 64px 0; }
+  .section-side  { flex-basis: 100%; }
+}
+
 .bp-ticks { position: relative; }
 .bp-ticks::before,
 .bp-ticks::after {
@@ -246,7 +282,7 @@ mark {
 }
 
 .callout-warning,
-.callout-caution  { --callout-color: var(--accent); }
+.callout-caution  { --callout-color: var(--warn); }
 .callout-danger,
 .callout-error    { --callout-color: #e5484d; }
 .callout-success,
@@ -281,7 +317,7 @@ mark {
 
   :root,
   .dark {
-    --accent:     #b45309;
+    --accent:     #047857;
     --bg-base:    #ffffff;
     --bg-surface: #ffffff;
     --bg-elevated:#f1f3f5;

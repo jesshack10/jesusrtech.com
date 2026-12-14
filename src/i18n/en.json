@@ -1,0 +1,98 @@
+{
+  "meta.title": "Jesús Ramírez Nava — AI consulting and software development",
+  "meta.description": "For small-business owners and teams inside companies. I understand your problem and build the fix: with AI when it helps, with custom software when it doesn't.",
+
+  "nav.service": "Service",
+  "nav.cases": "Cases",
+  "nav.guides": "Guides",
+  "nav.apps": "Apps",
+  "nav.cv": "CV",
+  "nav.main": "Main",
+  "nav.switchLang": "Leer en español",
+  "nav.menu": "Menu",
+
+  "cta.book": "Book a 30-min call",
+  "cta.bookShort": "Book a call",
+  "cta.how": "How it works",
+  "cta.email": "or send me an email",
+
+  "theme.toggle": "Toggle theme",
+
+  "hero.eyebrow": "AI consulting and software development",
+  "hero.titleBefore": "Technology your team ",
+  "hero.titleAccent": "actually",
+  "hero.titleAfter": " uses.",
+  "hero.lede": "For small-business owners and teams inside companies. I understand your problem and build the fix: with AI when it helps, with custom software when it doesn't. And I stay until your team runs it without me.",
+
+  "availability.title": "Availability",
+  "availability.free": "of {total} spots open",
+
+  "problem.side": "The problem",
+  "problem.title": "Sound familiar?",
+  "problem.1": "Your team copies data from one spreadsheet to another all day.",
+  "problem.2": "You paid for a tool and nobody uses it.",
+  "problem.3": "People tell you that you need AI and you're not sure they're right.",
+  "problem.4": "Your current system can't keep up with how the business grew.",
+  "problem.closeBefore": "If any of these hit home, you're not short on technology. You're short on the ",
+  "problem.closeStrong": "right",
+  "problem.closeAfter": " technology. That's what we solve together.",
+
+  "service.side": "The service",
+  "service.title": "I won't sell you AI you don't need.",
+  "service.lede": "Problem first, tool second. Sometimes it's AI, sometimes it's custom software, and sometimes it's just a cleaner process. I take on a few clients at a time so I can stay close to each one.",
+  "service.duration": "Duration",
+  "service.price": "Investment",
+
+  "about.side": "About me",
+  "about.title": "I'm Jesús. I've been building software for 10 years.",
+  "about.lede": "From microcontrollers at John Deere to AI-powered apps. I've led teams of more than 10 engineers. Today I use that experience to help businesses like yours choose well and stop paying for technology they don't need.",
+  "about.photoAlt": "Photo of Jesús Ramírez Nava",
+  "about.stat1": "years building software",
+  "about.stat2": "engineers led",
+  "about.cert": "generative AI certification",
+
+  "cases.side": "Cases",
+  "cases.note": "Problem, solution and what changed.",
+  "cases.case": "Case",
+  "cases.problem": "Problem",
+  "cases.solution": "What I did",
+  "cases.result": "What changed",
+
+  "projects.side": "Projects",
+  "projects.all": "See all →",
+
+  "guides.side": "Guides",
+  "guides.note": "How to do it, step by step. Every guide comes with its video.",
+  "guides.all": "See all →",
+  "guides.indexTitle": "Guides",
+  "guides.indexLede": "How to do it, step by step. Every guide comes with a short video.",
+  "guides.empty": "Guides are coming soon.",
+
+  "experience.side": "Experience",
+  "experience.cv": "Full CV ↓ PDF",
+
+  "faq.side": "Questions",
+
+  "final.eyebrow": "Next step",
+  "final.title": "Shall we talk about your business?",
+  "final.lede": "30 minutes. You tell me the problem and leave with a clear idea of what to do, whether you hire me or not.",
+
+  "guide.level.basico": "Beginner",
+  "guide.level.intermedio": "Intermediate",
+  "guide.level.avanzado": "Advanced",
+  "guide.minutes": "min read",
+  "guide.tools": "Tools",
+  "guide.watch": "Watch the video",
+  "guide.copy": "Copy",
+  "guide.copied": "Copied",
+  "guide.back": "← All guides",
+  "guide.cta.title": "Want this applied to your business?",
+  "guide.cta.body": "In a 30-minute call we look at your case and you leave with a clear idea of what to do.",
+
+  "footer.more": "More",
+  "footer.blog": "Blog",
+  "footer.uses": "Tools I use",
+  "footer.videos": "Videos",
+  "footer.decisions": "Decisions",
+  "footer.rights": "All rights reserved."
+}

@@ -6,6 +6,11 @@ import remarkObsidian from './src/plugins/remark-obsidian.mjs';
 
 export default defineConfig({
   site: 'https://jesusrtech.com',
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: { prefixDefaultLocale: false },
+  },
   server: {
     port: parseInt(process.env.PORT || '4321'),
   },

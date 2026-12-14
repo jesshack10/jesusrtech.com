@@ -1,24 +1,31 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import type { Lang } from '../i18n';
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  lang?: Lang;
+  /** Same page in the other language, for hreflang. */
+  altPath?: string;
 }
 
-const { title, description, ogImage = '/og-image.png' } = Astro.props;
+const { title, description, ogImage = '/og-image.png', lang = 'es', altPath } = Astro.props;
+const altLang: Lang = lang === 'es' ? 'en' : 'es';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang={lang} class="no-js">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang={lang} href={canonicalURL} />
+    {altPath && <link rel="alternate" hreflang={altLang} href={new URL(altPath, Astro.site)} />}
 
     <title>{title}</title>
     <meta name="description" content={description} />

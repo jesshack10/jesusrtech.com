@@ -144,4 +144,48 @@ const videos = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, cv, decisions, events, videos };
+/**
+ * Guides: one Obsidian note per guide per language, written as a tutorial
+ * from a short video. The `jesusrtech-guia` skill drafts them with
+ * `publish: false`; a human reads, fixes every [verificar] and publishes.
+ * The ES and EN versions share `translationKey`.
+ */
+const guias = defineCollection({
+  loader: glob({ pattern: PATTERN, base: './src/content/guias' }),
+  schema: z.object({
+    title:          z.string(),
+    /** "What you'll achieve", in one sentence. */
+    description:    z.string(),
+    lang:           z.enum(['es', 'en']),
+    translationKey: z.string(),
+    pubDate:        z.coerce.date(),
+    level:          z.enum(['basico', 'intermedio', 'avanzado']),
+    minutes:        z.number(),
+    tools:          z.array(z.string()).default([]),
+    tags:           z.array(z.string()).default([]),
+    video: z
+      .object({
+        url:      z.string().url(),
+        platform: z.enum(['instagram', 'tiktok', 'youtube', 'otro']),
+      })
+      .optional(),
+    cover:   z.string().optional(),
+    publish: z.boolean().default(false),
+  }),
+});
+
+/** Client cases for the landing. Real ones only; the section hides while empty. */
+const cases = defineCollection({
+  loader: glob({ pattern: PATTERN, base: './src/content/cases' }),
+  schema: z.object({
+    lang:     z.enum(['es', 'en']),
+    business: z.string(),
+    problem:  z.string(),
+    solution: z.string(),
+    result:   z.string(),
+    order:    z.number().optional(),
+    publish:  z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, cv, decisions, events, videos, guias, cases };

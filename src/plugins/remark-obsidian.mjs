@@ -23,6 +23,7 @@ const ROUTED = {
   blog: '/blog',
   projects: '/projects',
   decisions: '/decisions',
+  guias: '/guias',
 };
 
 /** Where Obsidian is configured to drop attachments. Served as /attachments/*. */

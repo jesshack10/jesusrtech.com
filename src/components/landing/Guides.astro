@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionBlock from './SectionBlock.astro';
+import GuideCard from '../guides/GuideCard.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+  guides: CollectionEntry<'guias'>[];
+}
+
+const { lang, n, guides } = Astro.props;
+const index = lang === 'en' ? '/en/guides/' : '/guias/';
+---
+
+<SectionBlock n={n} title={t(lang, 'guides.side')} id={t(lang, 'id.guides')}>
+  <Fragment slot="side">
+    <p class="t-small mt-3 text-secondary">{t(lang, 'guides.note')}</p>
+    <a href={index} class="t-small mt-2 inline-flex min-h-[44px] items-center font-mono text-accent">{t(lang, 'guides.all')}</a>
+  </Fragment>
+  <div class="border-t border-line">
+    {guides.slice(0, 3).map((entry) => <GuideCard entry={entry} lang={lang} />)}
+  </div>
+</SectionBlock>

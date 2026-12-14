@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SectionBlock from './SectionBlock.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+  cases: CollectionEntry<'cases'>[];
+}
+
+const { lang, n, cases } = Astro.props;
+---
+
+<SectionBlock n={n} title={t(lang, 'cases.side')} id={t(lang, 'id.cases')}>
+  <p slot="side" class="t-small mt-3 text-secondary">{t(lang, 'cases.note')}</p>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
+    {cases.map(({ data }, i) => (
+      <article class="rounded-[3px] border border-border bg-surface p-7">
+        <p class="t-label text-accent">{t(lang, 'cases.case')} {i + 1} · {data.business}</p>
+        <p class="t-label mt-6 text-muted">{t(lang, 'cases.problem')}</p>
+        <p class="t-body mt-1.5 text-foreground">{data.problem}</p>
+        <p class="t-label mt-5 text-muted">{t(lang, 'cases.solution')}</p>
+        <p class="t-body mt-1.5 text-foreground">{data.solution}</p>
+        <p class="t-label mt-5 text-muted">{t(lang, 'cases.result')}</p>
+        <p class="t-h3 mt-1.5 text-accent">{data.result}</p>
+      </article>
+    ))}
+  </div>
+</SectionBlock>

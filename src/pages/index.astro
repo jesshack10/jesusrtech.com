@@ -1,18 +1,9 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import Hero from '../components/home/Hero.astro';
-import FeaturedProjects from '../components/home/FeaturedProjects.astro';
-import FeaturedVideos from '../components/home/FeaturedVideos.astro';
-import ContactCTA from '../components/home/ContactCTA.astro';
-import site from '../data/site.json';
+import Landing from '../components/landing/Landing.astro';
+import { t } from '../i18n';
 ---
 
-<PageLayout
-  title={`${site.name} — ${site.role}`}
-  description={site.positioning}
->
-  <Hero />
-  <FeaturedProjects />
-  <FeaturedVideos />
-  <ContactCTA />
+<PageLayout title={t('es', 'meta.title')} description={t('es', 'meta.description')} lang="es" altPath="/en/">
+  <Landing lang="es" />
 </PageLayout>

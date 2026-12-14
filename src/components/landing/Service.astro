@@ -1,0 +1,39 @@
+---
+import SectionBlock from './SectionBlock.astro';
+import services from '../../data/services.json';
+import { isFilled, pickLang } from '../../utils/visibility';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+}
+
+const { lang, n } = Astro.props;
+const { steps } = services[lang];
+const duration = pickLang(services.duration, lang);
+const price = pickLang(services.price, lang);
+const showTerms = isFilled(duration) && isFilled(price);
+---
+
+<SectionBlock n={n} title={t(lang, 'service.side')} id={t(lang, 'id.service')}>
+  <p class="t-h2 text-foreground">{t(lang, 'service.title')}</p>
+  <p class="t-body mt-4 max-w-[60ch] text-secondary">{t(lang, 'service.lede')}</p>
+  <ol class="mt-8 border-t border-line">
+    {steps.map((step, i) => (
+      <li class="grid grid-cols-[64px_minmax(0,1fr)] gap-6 border-b border-line py-6 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-8">
+        <span class="t-big" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <p class="t-label text-accent">{step.label}</p>
+          <h3 class="t-h3 mt-2 text-foreground">{step.title}</h3>
+          <p class="t-body mt-2.5 text-secondary">{step.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  {showTerms && (
+    <p class="t-small mt-7 font-mono text-secondary">
+      {t(lang, 'service.durationPrice').replace('{duration}', duration).replace('{price}', price)}
+    </p>
+  )}
+</SectionBlock>

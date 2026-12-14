@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import SectionBlock from './SectionBlock.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+}
+
+const { lang, n } = Astro.props;
+const featured = (await getCollection('projects', ({ data }) => data.featured))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .slice(0, 3);
+
+/* Short landing copy per project lives in i18n; fall back to the note itself. */
+const label = (id: string, key: 'title' | 'desc', fallback: string) => {
+  const k = `project.${id}.${key}`;
+  const v = t(lang, k);
+  return v === k ? fallback : v;
+};
+---
+
+<SectionBlock n={n} title={t(lang, 'projects.side')}>
+  <a slot="side" href="/projects/" class="t-small mt-4 inline-flex min-h-[44px] items-center font-mono text-accent">{t(lang, 'projects.all')}</a>
+  <div class="border-t border-line">
+    {featured.map((p) => (
+      <a href={`/projects/${p.id}/`} class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 border-b border-line py-6 transition-colors hover:text-accent sm:grid-cols-[220px_minmax(0,1fr)_auto]">
+        <span class="t-h3 text-foreground">{label(p.id, 'title', p.data.title)}</span>
+        <span class="t-body order-3 col-span-2 text-secondary sm:order-none sm:col-span-1">{label(p.id, 'desc', p.data.description)}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+</SectionBlock>

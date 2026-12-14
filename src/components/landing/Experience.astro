@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import SectionBlock from './SectionBlock.astro';
+import site from '../../data/site.json';
+import { experienceRows } from '../../utils/experience';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+}
+
+const { lang, n } = Astro.props;
+const rows = experienceRows(await getCollection('cv'), { exclude: [site.brand], limit: 4 });
+---
+
+<SectionBlock n={n} title={t(lang, 'experience.side')} id={t(lang, 'id.cv')}>
+  <a slot="side" href={site.cvPdf} class="t-small mt-4 inline-flex min-h-[44px] items-center font-mono text-accent" download>{t(lang, 'experience.cv')}</a>
+  <ul class="border-t border-line">
+    {rows.map((r) => (
+      <li class="grid gap-x-6 gap-y-1 border-b border-line py-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-baseline">
+        <span class="t-h3 text-foreground">{r.org}</span>
+        <span class="t-body text-secondary">{r.role}</span>
+      </li>
+    ))}
+  </ul>
+</SectionBlock>

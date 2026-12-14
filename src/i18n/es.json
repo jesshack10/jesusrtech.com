@@ -1,9 +1,7 @@
 {
   "test.onlyEs": "Solo en español",
-
   "meta.title": "Jesús Ramírez Nava — Consultoría en IA y desarrollo de software",
   "meta.description": "Para dueños de PyMEs y equipos dentro de empresas. Entiendo tu problema y construyo la solución: con IA cuando conviene, con software a la medida cuando no.",
-
   "nav.service": "Servicio",
   "nav.cases": "Casos",
   "nav.guides": "Guías",
@@ -12,23 +10,18 @@
   "nav.main": "Principal",
   "nav.switchLang": "Read in English",
   "nav.menu": "Menú",
-
   "cta.book": "Agendar llamada de 30 min",
   "cta.bookShort": "Agendar llamada",
   "cta.how": "Cómo funciona",
   "cta.email": "o escríbeme por correo",
-
   "theme.toggle": "Cambiar tema",
-
   "hero.eyebrow": "Consultoría en IA y desarrollo de software",
   "hero.titleBefore": "Tecnología que tu equipo ",
   "hero.titleAccent": "sí",
   "hero.titleAfter": " usa.",
   "hero.lede": "Para dueños de PyMEs y equipos dentro de empresas. Entiendo tu problema y construyo la solución: con IA cuando conviene, con software a la medida cuando no. Y me quedo hasta que tu equipo la usa sin depender de mí.",
-
   "availability.title": "Disponibilidad",
   "availability.free": "de {total} lugares libres",
-
   "problem.side": "El problema",
   "problem.title": "¿Te suena alguna?",
   "problem.1": "Tu equipo copia datos de un Excel a otro todo el día.",
@@ -38,13 +31,11 @@
   "problem.closeBefore": "Si dijiste que sí a alguna, no es falta de tecnología: es falta de la tecnología ",
   "problem.closeStrong": "correcta",
   "problem.closeAfter": ". Eso es lo que resolvemos juntos.",
-
   "service.side": "El servicio",
   "service.title": "No te vendo IA si no la necesitas.",
   "service.lede": "Primero el problema, luego la herramienta. A veces es IA, a veces es software a la medida y a veces es solo ordenar el proceso. Trabajo con pocos clientes a la vez para estar presente.",
   "service.duration": "Duración",
   "service.price": "Inversión",
-
   "about.side": "Quién soy",
   "about.title": "Soy Jesús. Llevo 10 años construyendo software.",
   "about.lede": "De microcontroladores en John Deere a apps con IA. He liderado equipos de más de 10 ingenieros. Hoy uso esa experiencia para que negocios como el tuyo elijan bien y no paguen por tecnología que no necesitan.",
@@ -52,33 +43,26 @@
   "about.stat1": "años construyendo software",
   "about.stat2": "ingenieros liderados",
   "about.cert": "certificación en IA generativa",
-
   "cases.side": "Casos",
   "cases.note": "Problema, solución y lo que cambió.",
   "cases.case": "Caso",
   "cases.problem": "Problema",
   "cases.solution": "Qué hice",
   "cases.result": "Qué cambió",
-
   "projects.side": "Proyectos",
   "projects.all": "Ver todos →",
-
   "guides.side": "Guías",
   "guides.note": "Cómo hacerlo, paso a paso. Cada guía trae su video.",
   "guides.all": "Ver todas →",
   "guides.indexTitle": "Guías",
   "guides.indexLede": "Cómo hacerlo, paso a paso. Cada guía trae su video corto.",
   "guides.empty": "Pronto habrá guías aquí.",
-
   "experience.side": "Experiencia",
   "experience.cv": "CV completo ↓ PDF",
-
   "faq.side": "Preguntas",
-
   "final.eyebrow": "Siguiente paso",
   "final.title": "¿Hablamos de tu negocio?",
   "final.lede": "30 minutos. Me cuentas el problema y sales con una idea clara de qué hacer, me contrates o no.",
-
   "guide.level.basico": "Básico",
   "guide.level.intermedio": "Intermedio",
   "guide.level.avanzado": "Avanzado",
@@ -90,11 +74,26 @@
   "guide.back": "← Todas las guías",
   "guide.cta.title": "¿Lo quieres aplicado a tu negocio?",
   "guide.cta.body": "En una llamada de 30 minutos vemos tu caso y sales con una idea clara de qué hacer.",
-
   "footer.more": "Más",
   "footer.blog": "Blog",
   "footer.uses": "Herramientas que uso",
   "footer.videos": "Videos",
   "footer.decisions": "Decisiones",
-  "footer.rights": "Todos los derechos reservados."
+  "footer.rights": "Todos los derechos reservados.",
+  "id.service": "servicio",
+  "id.cases": "casos",
+  "id.guides": "guias",
+  "id.cv": "experiencia",
+  "id.book": "agenda",
+  "about.stat1Value": "10",
+  "about.stat2Value": "10+",
+  "about.certName": "Google GenAI Leader",
+  "service.durationPrice": "Duración: {duration} · Inversión: {price}",
+  "project.mi-70-20-10.title": "Mi 70-20-10",
+  "project.mi-70-20-10.desc": "Coaching de liderazgo con evaluación asistida por IA.",
+  "project.apps-jesusrtech.title": "apps.jesusrtech",
+  "project.apps-jesusrtech.desc": "Juegos en tiempo real para grupos con un QR.",
+  "project.carterapp.title": "carterapp",
+  "project.carterapp.desc": "Finanzas personales offline, MXN y USD.",
+  "guide.withReel": "Guía + reel"
 }

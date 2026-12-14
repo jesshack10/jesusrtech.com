@@ -1,0 +1,22 @@
+---
+import SectionBlock from './SectionBlock.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+}
+
+const { lang, n } = Astro.props;
+const items = [1, 2, 3, 4].map((i) => t(lang, `problem.${i}`));
+---
+
+<SectionBlock n={n} title={t(lang, 'problem.side')}>
+  <p class="t-h2 text-foreground">{t(lang, 'problem.title')}</p>
+  <ul class="mt-8 border-t border-line">
+    {items.map((item) => <li class="t-h3 border-b border-line py-6 text-foreground">— {item}</li>)}
+  </ul>
+  <p class="t-body mt-7 max-w-[60ch] text-secondary">
+    {t(lang, 'problem.closeBefore')}<b class="text-foreground">{t(lang, 'problem.closeStrong')}</b>{t(lang, 'problem.closeAfter')}
+  </p>
+</SectionBlock>

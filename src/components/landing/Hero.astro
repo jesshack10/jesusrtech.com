@@ -1,0 +1,40 @@
+---
+import site from '../../data/site.json';
+import Availability from './Availability.astro';
+import { availabilityView } from '../../utils/visibility';
+import { primaryCta } from '../../utils/cta';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const view = availabilityView(site.availability, lang);
+const cta = primaryCta();
+const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<section class="relative overflow-hidden border-t border-line">
+  <div aria-hidden="true" class="bp-grid bp-grid-fade pointer-events-none absolute inset-0 opacity-70"></div>
+  <div class="relative mx-auto max-w-[1104px] px-6 py-20 sm:py-32">
+    <p class="t-label text-accent">{t(lang, 'hero.eyebrow')}</p>
+    <h1 class="t-display mt-5 max-w-[14ch] text-balance text-foreground">
+      {t(lang, 'hero.titleBefore')}<span class="text-accent">{t(lang, 'hero.titleAccent')}</span>{t(lang, 'hero.titleAfter')}
+    </h1>
+    <div class="mt-10 flex flex-wrap items-end gap-12">
+      <div class="max-w-[56ch] flex-[1_1_420px]">
+        <p class="t-body text-secondary">{t(lang, 'hero.lede')}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={cta.href} {...ext} class="inline-flex min-h-[48px] items-center rounded-[3px] bg-accent px-[22px] font-medium text-accent-ink transition-colors hover:bg-accent-hi">
+            {t(lang, 'cta.book')} →
+          </a>
+          <a href={`#${t(lang, 'id.service')}`} class="inline-flex min-h-[48px] items-center rounded-[3px] border border-border px-[22px] font-medium text-foreground transition-colors hover:border-accent">
+            {t(lang, 'cta.how')}
+          </a>
+        </div>
+      </div>
+      {view && <Availability view={view} lang={lang} />}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import SectionBlock from './SectionBlock.astro';
+import faq from '../../data/faq.json';
+import { isFilled } from '../../utils/visibility';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+}
+
+const { lang, n } = Astro.props;
+const items = faq[lang].filter((x) => isFilled(x.q) && isFilled(x.a));
+---
+
+<SectionBlock n={n} title={t(lang, 'faq.side')}>
+  <dl class="border-t border-line">
+    {items.map((x) => (
+      <div class="border-b border-line py-6">
+        <dt class="t-h3 text-foreground">{x.q}</dt>
+        <dd class="t-body mt-2.5 max-w-[60ch] text-secondary">{x.a}</dd>
+      </div>
+    ))}
+  </dl>
+</SectionBlock>

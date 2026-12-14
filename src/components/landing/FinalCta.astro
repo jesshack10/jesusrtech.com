@@ -1,0 +1,31 @@
+---
+import site from '../../data/site.json';
+import { primaryCta, hasBooking } from '../../utils/cta';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const cta = primaryCta();
+const ext = cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<section id={t(lang, 'id.book')} class="border-t border-line">
+  <div class="mx-auto max-w-[1104px] px-6 py-20 sm:py-32">
+    <p class="t-label text-accent">{t(lang, 'final.eyebrow')}</p>
+    <h2 class="t-display mt-5 max-w-[14ch] text-balance text-foreground">{t(lang, 'final.title')}</h2>
+    <p class="t-body mt-5 max-w-[60ch] text-secondary">{t(lang, 'final.lede')}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-6">
+      <a href={cta.href} {...ext} class="inline-flex min-h-[48px] items-center rounded-[3px] bg-accent px-[22px] font-medium text-accent-ink transition-colors hover:bg-accent-hi">
+        {t(lang, 'cta.bookShort')} →
+      </a>
+      {hasBooking() && (
+        <a href={`mailto:${site.email}`} class="inline-flex min-h-[44px] items-center text-secondary underline decoration-border underline-offset-4 hover:text-accent">
+          {t(lang, 'cta.email')}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

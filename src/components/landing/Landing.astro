@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Hero from './Hero.astro';
+import Problem from './Problem.astro';
+import Service from './Service.astro';
+import About from './About.astro';
+import Cases from './Cases.astro';
+import Projects from './Projects.astro';
+import Guides from './Guides.astro';
+import Experience from './Experience.astro';
+import Faq from './Faq.astro';
+import FinalCta from './FinalCta.astro';
+import { visibleGuides } from '../../utils/guides';
+import type { Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/* Sections with no real content are left out, and the numbers close up. */
+const cases = (await getCollection('cases', ({ data }) => data.publish && data.lang === lang)).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+const guides = visibleGuides(await getCollection('guias'), lang, import.meta.env.DEV);
+
+const sections = ['problem', 'service', 'about', cases.length && 'cases', 'projects', guides.length && 'guides', 'experience', 'faq'].filter(Boolean) as string[];
+const num = (key: string) => String(sections.indexOf(key) + 1).padStart(2, '0');
+---
+
+<Hero lang={lang} />
+<Problem lang={lang} n={num('problem')} />
+<Service lang={lang} n={num('service')} />
+<About lang={lang} n={num('about')} />
+{cases.length > 0 && <Cases lang={lang} n={num('cases')} cases={cases} />}
+<Projects lang={lang} n={num('projects')} />
+{guides.length > 0 && <Guides lang={lang} n={num('guides')} guides={guides} />}
+<Experience lang={lang} n={num('experience')} />
+<Faq lang={lang} n={num('faq')} />
+<FinalCta lang={lang} />

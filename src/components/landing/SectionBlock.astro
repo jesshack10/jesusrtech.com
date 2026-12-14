@@ -1,0 +1,23 @@
+---
+/** Landing section: 240px side column (number + title) beside the content. */
+interface Props {
+  n: string;
+  title: string;
+  id?: string;
+}
+
+const { n, title, id } = Astro.props;
+---
+
+<section id={id} class="mx-auto max-w-[1104px] px-6 scroll-mt-20">
+  <div class="section-block">
+    <div class="section-side">
+      <p class="t-label text-accent">{n}</p>
+      <h2 class="t-side mt-3 text-foreground">{title}</h2>
+      <slot name="side" />
+    </div>
+    <div class="section-main">
+      <slot />
+    </div>
+  </div>
+</section>

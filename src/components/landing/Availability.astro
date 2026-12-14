@@ -1,0 +1,34 @@
+---
+import type { AvailabilityView } from '../../utils/visibility';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  view: AvailabilityView;
+  lang: Lang;
+}
+
+const { view, lang } = Astro.props;
+/* Filled box = a client slot already taken; dashed = still open. */
+const boxes = Array.from({ length: view.total }, (_, i) => i < view.taken);
+---
+
+<aside class="flex-[0_1_340px] min-w-[280px] rounded-[3px] border border-border bg-surface">
+  <div class="flex justify-between gap-4 border-b border-line px-5 py-3.5">
+    <span class="t-label text-muted">{t(lang, 'availability.title')}</span>
+    <span class="t-label text-accent">{view.period}</span>
+  </div>
+  <div class="p-5">
+    <div class="grid gap-2" style={`grid-template-columns: repeat(${view.total}, minmax(0, 1fr))`} aria-hidden="true">
+      {boxes.map((taken) =>
+        taken ? (
+          <div class="h-11 rounded-[3px] bg-accent opacity-90" data-slot="taken"></div>
+        ) : (
+          <div class="h-11 rounded-[3px] border border-dashed border-border" data-slot="free"></div>
+        ),
+      )}
+    </div>
+    <p class="t-small mt-3.5 font-mono text-secondary">
+      <b class="text-foreground">{view.free}</b> {t(lang, 'availability.free').replace('{total}', String(view.total))}
+    </p>
+  </div>
+</aside>

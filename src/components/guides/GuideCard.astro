@@ -9,18 +9,19 @@ interface Props {
 }
 
 const { entry, lang } = Astro.props;
-const { title, tags, minutes } = entry.data;
+const { title, tags, minutes, video } = entry.data;
+const kicker = tags.slice(0, 2).join(' · ');
 ---
 
 <a
   href={guideUrl(lang, guideSlug(entry.id))}
-  class="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-6 border-b border-line py-6 transition-colors hover:text-accent"
+  class="grid grid-cols-[72px_minmax(0,1fr)_auto] sm:grid-cols-[96px_minmax(0,1fr)_auto] items-center gap-6 border-b border-line py-6 transition-colors hover:text-accent"
 >
-  <span aria-hidden="true" class="flex aspect-[9/14] w-[72px] items-center justify-center rounded-[3px] bg-line text-muted">▶</span>
+  <span aria-hidden="true" class="flex aspect-[9/14] w-[72px] sm:w-[96px] items-center justify-center rounded-[3px] bg-line text-muted">▶</span>
   <span>
-    {tags[0] && <span class="t-label block text-muted">{tags[0]}</span>}
+    {kicker && <span class="t-label block text-muted">{kicker}</span>}
     <span class="t-h3 mt-2 block text-foreground">{title}</span>
-    <span class="t-small mt-2 block text-secondary">{minutes} {t(lang, 'guide.minutes')}</span>
+    <span class="t-small mt-2 block text-secondary">{video ? `${t(lang, 'guide.withReel')} · ` : ''}{minutes} {t(lang, 'guide.minutes')}</span>
   </span>
   <span aria-hidden="true">→</span>
 </a>

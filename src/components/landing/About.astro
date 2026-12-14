@@ -1,0 +1,43 @@
+---
+import SectionBlock from './SectionBlock.astro';
+import site from '../../data/site.json';
+import { isFilled } from '../../utils/visibility';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  n: string;
+}
+
+const { lang, n } = Astro.props;
+const hasPhoto = isFilled(site.photo);
+const stats = [
+  { value: t(lang, 'about.stat1Value'), label: t(lang, 'about.stat1'), big: true },
+  { value: t(lang, 'about.stat2Value'), label: t(lang, 'about.stat2'), big: true },
+  { value: t(lang, 'about.certName'), label: t(lang, 'about.cert'), big: false },
+];
+---
+
+<SectionBlock n={n} title={t(lang, 'about.side')}>
+  <div class="flex flex-wrap items-center gap-10">
+    <div class="flex aspect-[4/5] w-[200px] flex-none items-center justify-center overflow-hidden rounded-[3px] border border-border bg-surface">
+      {hasPhoto ? (
+        <img src={site.photo} alt={t(lang, 'about.photoAlt')} width="200" height="250" loading="lazy" class="h-full w-full object-cover" />
+      ) : (
+        <span class="t-big" aria-hidden="true">JR</span>
+      )}
+    </div>
+    <div class="flex-[1_1_340px]">
+      <p class="t-h2 text-foreground">{t(lang, 'about.title')}</p>
+      <p class="t-body mt-4 max-w-[60ch] text-secondary">{t(lang, 'about.lede')}</p>
+    </div>
+  </div>
+  <dl class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-8 border-t border-line pt-8">
+    {stats.map((s) => (
+      <div class="flex flex-col-reverse">
+        <dt class="t-small mt-2.5 text-secondary">{s.label}</dt>
+        <dd class:list={[s.big ? 't-big' : 't-h3 pt-3 text-foreground']}>{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</SectionBlock>

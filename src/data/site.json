@@ -18,11 +18,11 @@
   },
   "availability": {
     "_readme": "Shown as the availability panel on the landing. 'free' stays null and 'period' empty until you set them; while either is missing the panel is hidden.",
-    "total": 3,
-    "free": null,
+    "total": 4,
+    "free": 3,
     "period": {
-      "es": "",
-      "en": ""
+      "es": "Diciembre 2026",
+      "en": "December 2026"
     }
   },
   "socials": [

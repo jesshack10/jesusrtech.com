@@ -151,7 +151,13 @@ const videos = defineCollection({
  * The ES and EN versions share `translationKey`.
  */
 const guias = defineCollection({
-  loader: glob({ pattern: PATTERN, base: './src/content/guias' }),
+  // Keep the dot in `como-x.en` (the default id slugifies it to `como-xen`),
+  // so guideSlug() can strip the language suffix and both versions share a URL slug.
+  loader: glob({
+    pattern: PATTERN,
+    base: './src/content/guias',
+    generateId: ({ entry }) => entry.replace(/\.mdx?$/, ''),
+  }),
   schema: z.object({
     title:          z.string(),
     /** "What you'll achieve", in one sentence. */

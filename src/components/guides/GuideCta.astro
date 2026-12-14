@@ -1,0 +1,23 @@
+---
+import { t, type Lang } from '../../i18n';
+import { primaryCta } from '../../utils/cta';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const cta = primaryCta();
+---
+
+<aside class="mt-16 rounded-[3px] border border-border bg-surface p-8">
+  <p class="t-h3 text-foreground">{t(lang, 'guide.cta.title')}</p>
+  <p class="t-body mt-3 text-secondary">{t(lang, 'guide.cta.body')}</p>
+  <a
+    href={cta.href}
+    {...(cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    class="mt-6 inline-flex min-h-[48px] items-center rounded-[3px] bg-accent px-6 font-medium text-accent-ink transition-colors hover:bg-accent-hi"
+  >
+    {t(lang, 'cta.book')} →
+  </a>
+</aside>

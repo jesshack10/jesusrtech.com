@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import GuideCard from './GuideCard.astro';
+import { t, type Lang } from '../../i18n';
+import { visibleGuides } from '../../utils/guides';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const guides = visibleGuides(await getCollection('guias'), lang, import.meta.env.DEV);
+const altPath = lang === 'en' ? '/guias/' : '/en/guides/';
+---
+
+<PageLayout title={`${t(lang, 'guides.indexTitle')} — jesusrtech`} description={t(lang, 'guides.indexLede')} lang={lang} altPath={altPath}>
+  <div class="mx-auto max-w-[1104px] px-6 py-16">
+    <p class="t-label text-accent">{t(lang, 'guides.side')}</p>
+    <h1 class="t-h2 mt-3 text-foreground">{t(lang, 'guides.indexTitle')}</h1>
+    <p class="t-body mt-4 max-w-[60ch] text-secondary">{t(lang, 'guides.indexLede')}</p>
+
+    {guides.length > 0 ? (
+      <div class="mt-10 border-t border-line">
+        {guides.map((entry) => <GuideCard entry={entry} lang={lang} />)}
+      </div>
+    ) : (
+      <p class="t-body mt-10 rounded-[3px] border border-dashed border-border p-8 text-center text-secondary">{t(lang, 'guides.empty')}</p>
+    )}
+  </div>
+</PageLayout>

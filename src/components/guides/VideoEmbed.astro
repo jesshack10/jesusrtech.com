@@ -1,0 +1,40 @@
+---
+import { videoEmbed } from '../../utils/video';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  url: string;
+  platform: string;
+  title: string;
+  lang: Lang;
+}
+
+const { url, platform, title, lang } = Astro.props;
+const embed = videoEmbed(url, platform);
+---
+
+{embed.kind === 'iframe' ? (
+  <div class="aspect-video overflow-hidden rounded-[3px] border border-border bg-surface">
+    <iframe
+      src={embed.src}
+      title={title}
+      class="h-full w-full"
+      loading="lazy"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+) : (
+  <a
+    href={embed.href}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex min-h-[44px] items-center gap-4 rounded-[3px] border border-border bg-surface p-5 transition-colors hover:border-accent"
+  >
+    <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[3px] bg-line text-foreground">▶</span>
+    <span>
+      <span class="t-label block text-muted">{platform}</span>
+      <span class="t-body block font-semibold text-foreground">{t(lang, 'guide.watch')} ↗</span>
+    </span>
+  </a>
+)}

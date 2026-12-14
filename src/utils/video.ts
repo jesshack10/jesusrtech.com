@@ -45,3 +45,18 @@ export function youtubeEmbedUrl(url: string): string | null {
   const id = youtubeId(url);
   return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
 }
+
+export type VideoEmbed = { kind: 'iframe'; src: string } | { kind: 'link'; href: string };
+
+/**
+ * How a guide shows its video. Only YouTube is embedded (privacy-preserving
+ * domain); Instagram and TikTok refuse plain iframes, so they get a link card
+ * instead of a broken frame.
+ */
+export function videoEmbed(url: string, platform: string): VideoEmbed {
+  if (platform === 'youtube') {
+    const src = youtubeEmbedUrl(url);
+    if (src) return { kind: 'iframe', src };
+  }
+  return { kind: 'link', href: url };
+}

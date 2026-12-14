@@ -32,3 +32,18 @@ export function assertPublishable(entry: { id: string; body?: string; data: { pu
     throw new Error(`Guide "${entry.id}" is marked publish: true but still contains [verificar] or [por definir].`);
   }
 }
+
+type Pairable = { id: string; data: { lang: Lang; translationKey: string; publish: boolean } };
+
+/**
+ * URL of the same guide in the other language, matched by `translationKey`.
+ * No visible translation → the other language's home, never a 404.
+ */
+export function translationUrl(entry: Pairable, all: Pairable[], dev: boolean): string {
+  const to: Lang = entry.data.lang === 'es' ? 'en' : 'es';
+  const twin = all.find(
+    (g) => g.data.lang === to && g.data.translationKey === entry.data.translationKey && (g.data.publish || dev),
+  );
+  if (twin) return guideUrl(to, guideSlug(twin.id));
+  return to === 'en' ? '/en/' : '/';
+}

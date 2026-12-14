@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { t, type Lang } from '../../i18n';
+import { guideSlug, guideUrl } from '../../utils/guides';
+
+interface Props {
+  entry: CollectionEntry<'guias'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { title, tags, minutes } = entry.data;
+---
+
+<a
+  href={guideUrl(lang, guideSlug(entry.id))}
+  class="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-6 border-b border-line py-6 transition-colors hover:text-accent"
+>
+  <span aria-hidden="true" class="flex aspect-[9/14] w-[72px] items-center justify-center rounded-[3px] bg-line text-muted">▶</span>
+  <span>
+    {tags[0] && <span class="t-label block text-muted">{tags[0]}</span>}
+    <span class="t-h3 mt-2 block text-foreground">{title}</span>
+    <span class="t-small mt-2 block text-secondary">{minutes} {t(lang, 'guide.minutes')}</span>
+  </span>
+  <span aria-hidden="true">→</span>
+</a>

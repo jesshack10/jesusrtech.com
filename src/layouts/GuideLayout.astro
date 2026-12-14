@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import PageLayout from './PageLayout.astro';
+import VideoEmbed from '../components/guides/VideoEmbed.astro';
+import GuideCta from '../components/guides/GuideCta.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  entry: CollectionEntry<'guias'>;
+  lang: Lang;
+  altPath: string;
+}
+
+const { entry, lang, altPath } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, level, minutes, tools, tags, video } = entry.data;
+const index = lang === 'en' ? '/en/guides/' : '/guias/';
+---
+
+<PageLayout title={`${title} — jesusrtech`} description={description} lang={lang} altPath={altPath}>
+  <article class="mx-auto max-w-3xl px-6 py-16">
+    <a href={index} class="t-small inline-flex min-h-[44px] items-center text-secondary hover:text-accent">{t(lang, 'guide.back')}</a>
+
+    <header class="mt-6">
+      {tags[0] && <p class="t-label text-accent">{tags[0]}</p>}
+      <h1 class="t-h2 mt-3 text-balance text-foreground">{title}</h1>
+      <p class="t-body mt-4 text-secondary">{description}</p>
+      <p class="t-small mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-secondary">
+        <span>{t(lang, `guide.level.${level}`)}</span>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} {t(lang, 'guide.minutes')}</span>
+        {tools.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{t(lang, 'guide.tools')}: {tools.join(', ')}</span>
+          </>
+        )}
+      </p>
+    </header>
+
+    {video && (
+      <div class="mt-10">
+        <VideoEmbed url={video.url} platform={video.platform} title={title} lang={lang} />
+      </div>
+    )}
+
+    <div class="prose prose-neutral mt-12 max-w-none t-body" data-guide data-copy-label={t(lang, 'guide.copy')} data-copied-label={t(lang, 'guide.copied')}>
+      <Content />
+    </div>
+
+    <GuideCta lang={lang} />
+  </article>
+
+  <script>
+    // Prompt cards: label the Copy button in the page language and copy the prompt text.
+    const root = document.querySelector<HTMLElement>('[data-guide]');
+    if (root) {
+      const copy = root.dataset.copyLabel ?? 'Copy';
+      const copied = root.dataset.copiedLabel ?? 'Copied';
+      root.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+        btn.textContent = copy;
+        btn.addEventListener('click', async () => {
+          const pre = btn.closest('.prompt-card')?.querySelector('pre');
+          if (!pre) return;
+          try {
+            await navigator.clipboard.writeText(pre.innerText);
+            btn.textContent = copied;
+            setTimeout(() => (btn.textContent = copy), 2000);
+          } catch {
+            /* clipboard blocked: the text is still selectable */
+          }
+        });
+      });
+    }
+  </script>
+</PageLayout>

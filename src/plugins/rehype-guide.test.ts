@@ -55,4 +55,11 @@ describe('rehypeGuide', () => {
     expect(await render('> [!resumen]\n> x')).toContain('callout-resumen');
     expect(await render('> [!check]\n> - [ ] y')).toContain('callout-check');
   });
+
+  test('keeps the callout title and puts the next line in the body', async () => {
+    const html = await render('> [!resumen]\n> Cuerpo del resumen');
+    expect(html).toMatch(/class="callout-title">Resumen</);
+    expect(html).not.toMatch(/class="callout-title">Cuerpo/);
+    expect(html).toContain('Cuerpo del resumen');
+  });
 });

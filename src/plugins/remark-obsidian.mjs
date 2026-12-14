@@ -224,7 +224,9 @@ function transformCallout(node) {
   const firstText = firstBlock.children?.[0];
   if (firstText?.type !== 'text') return;
 
-  const match = /^\[!(\w+)\]([+-])?\s*(.*)/.exec(firstText.value);
+  // [ \t]* not \s*: the title must stay on the marker line, or the first
+  // body line would be swallowed as the title.
+  const match = /^\[!(\w+)\]([+-])?[ \t]*(.*)/.exec(firstText.value);
   if (!match) return;
 
   const type = match[1].toLowerCase();

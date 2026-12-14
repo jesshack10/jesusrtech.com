@@ -21,6 +21,8 @@ export default defineConfig({
     remarkPlugins: [remarkObsidian],
     // Guide blocks: numbered steps, prompt cards, before/after pairs.
     rehypePlugins: [rehypeGuide],
+    // ```prompt blocks must reach rehype-guide untouched, not as Shiki plaintext.
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['prompt'] },
   },
   integrations: [
     mdx(),

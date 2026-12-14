@@ -17,13 +17,13 @@
     "note": "Paste your Google Calendar booking page link here (it looks like https://calendar.app.google/…). Create it in Google Calendar → Create → Appointment schedule → 30 min → Save → Share → copy link. While this is empty the site falls back to the email CTA automatically."
   },
   "availability": {
-    "status": "open",
-    "_statusOptions": [
-      "open",
-      "limited",
-      "closed"
-    ],
-    "message": "Taking on new AI adoption and custom web app projects — remote, US time zones."
+    "_readme": "Shown as the availability panel on the landing. 'free' stays null and 'period' empty until you set them; while either is missing the panel is hidden.",
+    "total": 3,
+    "free": null,
+    "period": {
+      "es": "",
+      "en": ""
+    }
   },
   "socials": [
     {
@@ -77,6 +77,8 @@
     }
   ],
   "cvPdf": "/jesus-ramirez-cv.pdf",
+  "photo": "",
+  "_photoNote": "Path under /public, e.g. /jesus.jpg. Empty shows an initials block instead.",
   "stack": [
     {
       "category": "AI & Web",
